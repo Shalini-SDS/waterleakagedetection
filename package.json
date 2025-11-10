@@ -1,0 +1,23 @@
+{
+	"name": "aquasentinel",
+	"version": "0.1.0",
+	"private": true,
+	"workspaces": [
+		"server",
+		"client",
+		"ai"
+	],
+	"scripts": {
+		"setup": "npm --prefix server install && npm --prefix client install && pip install -r ai/requirements.txt || true",
+		"dev": "concurrently \"npm:dev:ai\" \"npm:dev:api\" \"npm:dev:ui\"",
+		"dev:api": "npm --prefix server run dev",
+		"dev:ui": "npm --prefix client run dev",
+		"dev:ai": "python ai/main.py",
+		"simulate": "npm --prefix server run simulate"
+	},
+	"devDependencies": {
+		"concurrently": "^8.2.2"
+	}
+}
+
+

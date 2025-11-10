@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+	--bg: #0b1220;
+	--panel: #121a2a;
+	--text: #dce6ff;
+	--neon: #00d1ff;
+}
+
+body {
+	background: var(--bg);
+	color: var(--text);
+}
+
+.neon-border {
+	box-shadow: 0 0 0 1px rgba(0,209,255,0.2), 0 0 24px rgba(0,209,255,0.25);
+}
+
+.btn-primary {
+	@apply bg-cyan-400/10 text-cyan-300 border border-cyan-500/40 rounded px-4 py-2 hover:bg-cyan-400/20 transition;
+}
+
+.card {
+	@apply bg-[color:var(--panel)] rounded-xl p-4 border border-cyan-500/10;
+}
